@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Romântico</title>
+<style>
+  body {
+    font-family: "Georgia", serif;
+    background: #faf7f5;
+    color: #2d2d2d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 40px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+  }
+  h1 {
+    color: #b23a48;
+    font-size: 28px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .question {
+    font-size: 20px;
+    margin-bottom: 25px;
+    font-weight: 500;
+  }
+  .options button, #startBtn {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 14px;
+    font-size: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #f9f9f9;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .options button:hover, #startBtn:hover {
+    background: #b23a48;
+    color: #fff;
+  }
+  .feedback {
+    margin-top: 18px;
+    font-size: 17px;
+    font-style: italic;
+    color: #444;
+    min-height: 22px;
+  }
+  #finalMessage {
+    font-size: 20px;
+    color: #b23a48;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  #finalMessage em {
+    display: block;
+    margin-top: 20px;
+    font-size: 18px;
+    color: #444;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Nosso Quiz 💌</h1>
+  <div id="startScreen">
+    <button id="startBtn">Start</button>
+  </div>
+  <div id="quiz" style="display:none;">
+    <div id="questionBox" class="question"></div>
+    <div id="options" class="options"></div>
+    <div id="feedback" class="feedback"></div>
+  </div>
+  <div id="finalMessage" style="display:none;"></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  const quizData = [
+    { question: "Qual é a minha cor favorita?", options: ["Preto","Azul","Branco","Vermelho"], correct:0 },
+    { question: "Qual comida eu nunca resisto?", options:["Lasanha","Haburguer","Churrasco","Pizza"], correct:1 },
+    { question: "Se eu pudesse viajar hoje, para onde iria?", options:["Paris","Estados Unidos","Gramado","Londres"], correct:1 },
+    { question: "Qual estilo de música eu mais amo ouvir?", options:["Louvor","Sertanejo","Pop","Rap"], correct:0 },
+    { question: "O que eu mais valorizo em um relacionamento?", options:["Carinho","Compreensão","Respeito","Sinceridade"], correct:1 },
+    { question: "Qual é o meu maior sonho?", options:["Viajar o mundo","Morrer bem velhinho estando nos caminhos do Senhor","Ter uma carreira de sucesso","Ser rico"], correct:1 },
+    { question: "O que eu mais gosto de fazer no meu tempo livre?", options:["Ver filmes","Aproveitar a minha solitude","Jogar","Dormir"], correct:1 },
+    { question: "Qual é o animal que eu mais gosto?", options:["Felinos","Cachorros","Pássaros","Cavalos"], correct:0 },
+    { question: "Qual sobremesa me conquista fácil?", options:["Sorvete","Brigadeiro","Pizza de banana nevada","Bolo de chocolate"], correct:2 },
+    { question: "Se eu tivesse que resumir você em uma palavra, qual seria?", options:["Luz","Amor","Princesa","Tesouro"], correct:2 }
+  ];
+
+  let currentQuestion = 0;
+  const startBtn = document.getElementById("startBtn");
+  const startScreen = document.getElementById("startScreen");
+  const quiz = document.getElementById("quiz");
+
+  startBtn.addEventListener("click", function(){
+    startScreen.style.display = "none";
+    quiz.style.display = "block";
+    loadQuestion();
+  });
+
+  function loadQuestion(){
+    if(currentQuestion >= quizData.length){
+      quiz.style.display = "none";
+      const final = document.getElementById("finalMessage");
+      final.style.display = "block";
+      final.innerHTML = `
+        🎉 Parabéns, meu amor. Você conseguiu atravessar esse quiz feito só para nós. <br><br>
+        Isso é só uma pequena forma de mostrar que até no que eu estudava, você está presente. <br><br>
+        Nunca se esqueça: eu, eu, eu te amo ❤️ <br><br>
+        <em>"Tu és toda formosa, minha querida; em ti não há defeito algum." (Cânticos 4:7)</em>
+      `;
+      return;
+    }
+
+    const q = quizData[currentQuestion];
+    document.getElementById("questionBox").innerText = q.question;
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+    q.options.forEach((opt,i)=>{
+      const btn = document.createElement("button");
+      btn.innerText = opt;
+      btn.addEventListener("click", ()=> checkAnswer(i));
+      optionsDiv.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected){
+    const q = quizData[currentQuestion];
+    const feedback = document.getElementById("feedback");
+    if(selected === q.correct){
+      feedback.innerText = "✅ Acertou, minha princesa, continue a nadar!";
+      currentQuestion++;
+      setTimeout(()=>{
+        feedback.innerText="";
+        loadQuestion();
+      },1500);
+    }else{
+      feedback.innerText = "❌ É quase isso, sei que você me conhece mais!";
+    }
+  }
+});
+</script>
+</body>
+</html>
